@@ -6,6 +6,7 @@ export type Rule = {
   text?: string;       // Regex auf den Leistungstext
   min?: number;        // nur tag: mindestens so viele verschiedene Treffer von `text` am Tag
   volle?: string;      // nur tag: Regex, die `min` ersetzt (z. B. "Abdomen" = vollständige Untersuchung)
+  sonst?: { nr: string; menge: number }[]; // nur je mit braucht: Ersatz, wenn die Hauptleistung fehlt (sonst entfällt die Leistung)
   braucht?: string[];  // nur je: gilt nur, wenn mindestens eine dieser GOÄneu-Ziffern am Tag vorkommt, sonst entfällt
   dann: { nr: string; menge: number }[] | 'entfaellt' | 'behalten';
   s: 'hoch' | 'mittel' | 'niedrig';
@@ -79,7 +80,7 @@ export function convert(invoices: Invoice[], rules: Rule[], cat: Cat, faktor = 1
         } else for (const u of free(r.wenn[0])) {
           if (r.braucht) { // Zuschläge: nur mit passender Hauptleistung am selben Tag
             const have = new Set(dayItems.flatMap(i => i.neu.map(n => n.nr)));
-            u.used = true; emit([u], r, r.braucht.some(n => have.has(n)) ? r.dann : 'entfaellt'); continue;
+            u.used = true; emit([u], r, r.braucht.some(n => have.has(n)) ? r.dann : (r.sonst ?? 'entfaellt')); continue;
           }
           u.used = true; emit([u], r);
         }

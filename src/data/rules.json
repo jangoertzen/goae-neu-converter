@@ -216,6 +216,50 @@
  {
   "kind": "je",
   "wenn": [
+   "424A"
+  ],
+  "braucht": [
+   "1200",
+   "1202",
+   "1208",
+   "1217",
+   "1223",
+   "1231",
+   "1232",
+   "1234",
+   "1235",
+   "1237",
+   "1238",
+   "1239",
+   "1240",
+   "1292",
+   "1293",
+   "1294",
+   "1295",
+   "1297"
+  ],
+  "dann": [
+   {
+    "nr": "1298",
+    "menge": 1
+   }
+  ],
+  "sonst": [
+   {
+    "nr": "1200",
+    "menge": 1
+   },
+   {
+    "nr": "1298",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "UGFF = Ultraschall-Leberfettquantifizierung: Zuschlag 1298 (Elastographie/Attenuation Imaging) zur Sono-Basis 1200/1223 am selben Tag; ohne Basis 1200 + 1298. 3246 wäre neben 1298 ausgeschlossen. Als Analogleistung entfällt, da im Katalog benannt."
+ },
+ {
+  "kind": "je",
+  "wenn": [
    "1"
   ],
   "dann": [
@@ -738,20 +782,6 @@
  {
   "kind": "je",
   "wenn": [
-   "424A"
-  ],
-  "dann": [
-   {
-    "nr": "1298",
-    "menge": 1
-   }
-  ],
-  "s": "mittel",
-  "h": "UGFF = Elastographie/Attenuation Imaging, Zuschlag 1298 zu Sono-Basis (3246 wäre neben 1298 ausgeschlossen)"
- },
- {
-  "kind": "je",
-  "wenn": [
    "645"
   ],
   "dann": [
@@ -838,14 +868,9 @@
   "wenn": [
    "A658"
   ],
-  "dann": [
-   {
-    "nr": "2901",
-    "menge": 1
-   }
-  ],
-  "s": "mittel",
-  "h": "Cardisiographie analog, 2901 je Sitzung nur einmal"
+  "dann": "entfaellt",
+  "s": "niedrig",
+  "h": "Cardisiographie: kein Katalogpendant. Ruhe-EKG und Vektorkardiographie sind in 2901 enthalten; als besondere Ausführung einer gelisteten Leistung (§ 4 Abs. 2a) wäre sie nicht gesondert berechnungsfähig. Nur als eigenständige Analogleistung (§ 6 Abs. 2, Vorab-Information in Textform) denkbar, siehe Optimierungsvorschlag"
  },
  {
   "kind": "je",

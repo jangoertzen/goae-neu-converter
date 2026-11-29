@@ -36,10 +36,10 @@ const L = [
   ['838', ['4328'], 'mittel', 'EMG'], ['3051', ['13504'], 'mittel', 'Hirnperfusion (szintigraphisch)'],
   // Sonographie / Echo / Doppler
   ['410', ['1200'], 'niedrig', 'Organ-Sono (nicht Abdomen)'], ['420', ['1200'], 'niedrig', 'Folge-Sono Organ (nicht Abdomen)'], ['417', ['1208'], 'hoch', 'Schilddrüsen-Sono'],
-  ['424', ['1302'], 'mittel', 'Echokardiographie 2D'], ['424A', ['1298'], 'mittel', 'UGFF = Elastographie/Attenuation Imaging, Zuschlag 1298 zu Sono-Basis (3246 wäre neben 1298 ausgeschlossen)'], ['645', ['1244'], 'mittel', 'CW-Doppler hirnversorgende Gefäße'],
+  ['424', ['1302'], 'mittel', 'Echokardiographie 2D'], ['645', ['1244'], 'mittel', 'CW-Doppler hirnversorgende Gefäße'],
   // Funktionsdiagnostik
   ['651', ['2901'], 'hoch', 'EKG'], ['652', ['2903'], 'hoch', 'Belastungs-EKG'], ['659', ['2905'], 'hoch', 'Langzeit-EKG'], ['654', ['2922'], 'hoch', 'Langzeit-RR'],
-  ['657', ['2901'], 'hoch', 'Vektorkardiographie ist in 2901 enthalten'], ['A658', ['2901'], 'mittel', 'Cardisiographie analog, 2901 je Sitzung nur einmal'],
+  ['657', ['2901'], 'hoch', 'Vektorkardiographie ist in 2901 enthalten'], ['A658', 'entfaellt', 'niedrig', 'Cardisiographie: kein Katalogpendant. Ruhe-EKG und Vektorkardiographie sind in 2901 enthalten; als besondere Ausführung einer gelisteten Leistung (§ 4 Abs. 2a) wäre sie nicht gesondert berechnungsfähig. Nur als eigenständige Analogleistung (§ 6 Abs. 2, Vorab-Information in Textform) denkbar, siehe Optimierungsvorschlag'],
   ['605', ['3504'], 'hoch', 'Spirographie'], ['605a', ['3504'], 'mittel', 'Flussvolumenkurve (in 3504 enthalten)'], ['603', ['3503'], 'hoch', 'Atemwegswiderstand'],
   ['609', 'entfaellt', 'niedrig', 'Bronchospasmolysetest: kein eigenes Pendant'], ['602', 'entfaellt', 'niedrig', 'Oxymetrie: kein eigenes Pendant für Erwachsene'],
   ['635', ['2816'], 'hoch', 'Photoplethysmographie an mindestens vier Punkten'], ['636', ['13914'], 'mittel', 'Rechnungstext: analog Herzfrequenzvariabilität; neben EKG 2900/2901 ausgeschlossen'], ['A636', ['13914'], 'mittel', 'HRV; neben EKG 2900/2901 ausgeschlossen'],
@@ -60,6 +60,7 @@ const L = [
   ['A', 'behalten', 'niedrig', 'Zuschlag A: GOÄneu hat andere Zuschlagslogik (500–504) - hier unverändert angenommen'],
 ];
 braucht('404', ['1314'], ['1301', '1303', '1204', '1217', '1222', '1243', '1245', '1250', '1257', '1263', '1265', '1266', '1272', '1304', '1330', '1230'], 'mittel', 'Spektralanalyse-Zuschlag 1314 nur zusammen mit Doppler-/Echo-Hauptleistung am selben Tag, sonst kein Pendant');
+R.push({ kind: 'je', wenn: ['424A'], braucht: ['1200', '1202', '1208', '1217', '1223', '1231', '1232', '1234', '1235', '1237', '1238', '1239', '1240', '1292', '1293', '1294', '1295', '1297'], dann: [{ nr: '1298', menge: 1 }], sonst: [{ nr: '1200', menge: 1 }, { nr: '1298', menge: 1 }], s: 'mittel', h: 'UGFF = Ultraschall-Leberfettquantifizierung: Zuschlag 1298 (Elastographie/Attenuation Imaging) zur Sono-Basis 1200/1223 am selben Tag; ohne Basis 1200 + 1298. 3246 wäre neben 1298 ausgeschlossen. Als Analogleistung entfällt, da im Katalog benannt.' });
 for (const [alt, neu, s, h] of L) {
   if (Array.isArray(neu)) mk('je', [alt], neu, s, h);
   else R.push({ kind: 'je', wenn: [alt], dann: neu, s, h });

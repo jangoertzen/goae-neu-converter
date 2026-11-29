@@ -139,5 +139,40 @@
    "24"
   ],
   "h": "Nur bei Patienten mit mindestens drei verordneten Medikamenten und tatsächlicher Erstellung/Aktualisierung des Plans."
+ },
+ {
+  "id": "cardisio-analog",
+  "name": "Cardisiographie als Analogleistung: Vergleichsleistung 2904",
+  "typ": "potenzial",
+  "op": "add",
+  "altHat": [
+   "A658"
+  ],
+  "nicht": [
+   "2904"
+  ],
+  "dann": [
+   "2904"
+  ],
+  "h": "Nur wenn die Cardisiographie als eigenständige, nicht im Verzeichnis enthaltene Leistung gilt (nicht bloß besondere Ausführung des EKG 2901, § 4 Abs. 2a) und der Patient vorab in Textform über die Analogberechnung informiert wurde (§ 6 Abs. 2). Vergleichsleistung 2904 (Analyse Spätpotentiale, 25,89 €) ist meine Einschätzung; Wahl mit Abrechnung bzw. Landesärztekammer klären."
+ },
+ {
+  "id": "blutbild-profil",
+  "name": "Blutbild: Parameterprofil 11025 statt 11090",
+  "typ": "potenzial",
+  "op": "replace",
+  "hat": [
+   "11090"
+  ],
+  "nicht": [
+   "11025"
+  ],
+  "ersetze": [
+   "11090"
+  ],
+  "dann": [
+   "11025"
+  ],
+  "h": "Nur wenn das Blutbild als simultanes Parameterprofil (mindestens Hämoglobin, Leukozyten, Thrombozyten) am Hämatologie-Analyzer bestimmt wird. 11025 und 11090 sind nicht nebeneinander berechnungsfähig; 11091 (Differenzierung) bleibt zusätzlich möglich."
  }
 ]
