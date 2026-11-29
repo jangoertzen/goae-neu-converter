@@ -16,7 +16,48 @@ Webapp, die GOÄ-Rechnungen aus einer PAD-/Tomedo-Abrechnungsdatei einliest, auf
 
 Die App läuft vollständig im Browser. Es gibt kein Backend, keinen Upload und keine Telemetrie. Abrechnungsdateien enthalten Gesundheitsdaten: Lege `.dat`-Dateien nicht ins Repository (sie stehen in der `.gitignore`).
 
-## Start
+## Installation für Einsteiger (ohne Vorkenntnisse)
+
+Du brauchst dafür keine Programmierkenntnisse. Plane etwa 15 Minuten ein. Die App läuft danach auf deinem eigenen Computer, deine Abrechnungsdatei wird nirgendwohin gesendet.
+
+### Einmalig: Node.js installieren
+
+Node.js ist das kostenlose Programm, das die App ausführt.
+
+1. Öffne https://nodejs.org und lade die Version mit der Beschriftung **LTS** herunter.
+2. Starte die heruntergeladene Datei und klicke dich mit „Weiter“ bzw. „Next“ durch die Installation. Die vorgeschlagenen Einstellungen sind richtig.
+3. Starte den Computer danach einmal neu.
+
+### Einmalig: App herunterladen
+
+1. Öffne https://github.com/jangoertzen/goae-neu-converter im Browser.
+2. Klicke auf den grünen Knopf **Code** und dann auf **Download ZIP**.
+3. Entpacke die ZIP-Datei: Rechtsklick auf die Datei, dann „Alle extrahieren“ (Windows) bzw. Doppelklick (Mac). Merke dir den Ordner, zum Beispiel `Dokumente\goae-neu-converter-main`.
+
+### Einmalig: Programme der App einrichten
+
+1. Öffne den entpackten Ordner im Explorer (Windows) bzw. Finder (Mac).
+2. **Windows:** Klicke oben in die Adressleiste, schreibe `cmd` und drücke die Eingabetaste. Es öffnet sich ein schwarzes Fenster. **Mac:** Rechtsklick auf den Ordner, dann „Neues Terminal beim Ordner“.
+3. Tippe in das Fenster `npm install` und drücke die Eingabetaste. Das dauert ein bis zwei Minuten. Gelbe Warnungen (`warn`) kannst du ignorieren. Es ist fertig, wenn du wieder eine Eingabezeile siehst.
+
+### App starten (jedes Mal)
+
+1. Öffne wie oben das schwarze Fenster im App-Ordner.
+2. Tippe `npm run dev` und drücke die Eingabetaste.
+3. Es erscheint eine Zeile mit `http://localhost:5173/`. Öffne diese Adresse in deinem Browser (Chrome, Edge, Firefox oder Safari).
+4. Klicke oben rechts auf **Datei wählen** und wähle die Abrechnungsdatei aus Tomedo. Sie hat die Endung `.dat`. Du kannst mehrere Monate gleichzeitig auswählen.
+5. Zum Beenden: Schließe den Browser-Tab und drücke im schwarzen Fenster `Strg` + `C` (Mac: `control` + `C`).
+
+### Wenn etwas nicht klappt
+
+- **„npm wird nicht erkannt“ oder „command not found“:** Node.js ist nicht richtig installiert. Starte den Computer neu und versuche es erneut, oder installiere Node.js noch einmal.
+- **Die Seite lässt sich nicht öffnen:** Läuft das schwarze Fenster noch? Wenn nicht, `npm run dev` erneut starten. Das Fenster muss offen bleiben, solange du die App benutzt.
+- **„Keine Rechnungen erkannt“:** Es muss die PAD-Abrechnungsdatei aus Tomedo sein, nicht die PDF-Rechnung.
+- **Wo bekomme ich die Datei?** Das Exportieren der Abrechnungsdatei (PAD) findest du in Tomedo im Abrechnungs- bzw. Privatliquidationsbereich. Frage bei Bedarf deine Abrechnungskraft oder den Tomedo-Support.
+
+Bitte beachte die Hinweise zu Gewähr und Haftung am Anfang dieser Datei: Die Zahlen sind eine Prognose, keine Abrechnungsberatung.
+
+## Für Entwickler: Start
 
 Voraussetzung: Node.js 22 oder neuer.
 
