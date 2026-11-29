@@ -286,8 +286,120 @@
     "menge": 1
    }
   ],
-  "s": "mittel",
-  "h": "Duplex Extremitätenarterien mit Frequenzanalyse: 1266 + Zuschlag 1314"
+  "s": "niedrig",
+  "h": "Duplex Extremitätenarterien mit Frequenzanalyse: 1266 + Zuschlag 1314; bei Venen zusätzlich 1272 und je Extremität, Anzahl prüfen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W1"
+  ],
+  "dann": [
+   {
+    "nr": "WG1",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W1N"
+  ],
+  "dann": [
+   {
+    "nr": "WG1N",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W2"
+  ],
+  "dann": [
+   {
+    "nr": "WG2",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W2N"
+  ],
+  "dann": [
+   {
+    "nr": "WG2N",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W3"
+  ],
+  "dann": [
+   {
+    "nr": "WG3",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W3N"
+  ],
+  "dann": [
+   {
+    "nr": "WG3N",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W4"
+  ],
+  "dann": [
+   {
+    "nr": "WG4",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W4N"
+  ],
+  "dann": [
+   {
+    "nr": "WG4N",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Wegegeld nach § 8 GOÄneu mit den neuen Beträgen (mehrere Patienten im selben Heim: nur einmal und anteilig)"
  },
  {
   "kind": "je",
@@ -1752,8 +1864,8 @@
     "menge": 1
    }
   ],
-  "s": "mittel",
-  "h": "psychiatrische Untersuchung"
+  "s": "niedrig",
+  "h": "psychiatrische Untersuchung: 4400 gilt nur bis 15 Minuten, bei längerer Dauer 4401 je 15 Minuten (37,56 €); Dauer prüfen"
  },
  {
   "kind": "je",
@@ -1766,8 +1878,8 @@
     "menge": 1
    }
   ],
-  "s": "mittel",
-  "h": "orientierende Testverfahren"
+  "s": "niedrig",
+  "h": "Testverfahren bis 15 Minuten; bei Fragebogenverfahren eher 1402"
  },
  {
   "kind": "je",
@@ -1836,12 +1948,12 @@
   ],
   "dann": [
    {
-    "nr": "11899",
+    "nr": "11003",
     "menge": 1
    }
   ],
   "s": "mittel",
-  "h": "D-Dimer"
+  "h": "D-Dimer qualitativ (Schnelltest Vollblut); quantitativ am Gerät wäre 11899 (21,34 €)"
  },
  {
   "kind": "je",
@@ -1896,8 +2008,8 @@
     "menge": 1
    }
   ],
-  "s": "hoch",
-  "h": "Thromboplastinzeit"
+  "s": "mittel",
+  "h": "Thromboplastinzeit (Citratplasma); als Kapillar-Quick/Schnelltest wäre 11015 (6,46 €) zu prüfen"
  },
  {
   "kind": "je",
@@ -1910,8 +2022,8 @@
     "menge": 1
    }
   ],
-  "s": "hoch",
-  "h": "CRP"
+  "s": "mittel",
+  "h": "CRP Serum; als Schnelltest (Vollblut) wäre 11002 (6,16 €) niedriger bewertet"
  },
  {
   "kind": "je",
@@ -1926,33 +2038,6 @@
   ],
   "s": "hoch",
   "h": "Urinsediment"
- },
- {
-  "kind": "je",
-  "wenn": [
-   "W2"
-  ],
-  "dann": "behalten",
-  "s": "hoch",
-  "h": "Wegegeld §8 unverändert angenommen"
- },
- {
-  "kind": "je",
-  "wenn": [
-   "W1N"
-  ],
-  "dann": "behalten",
-  "s": "hoch",
-  "h": "Wegegeld §8 unverändert angenommen"
- },
- {
-  "kind": "je",
-  "wenn": [
-   "W1"
-  ],
-  "dann": "behalten",
-  "s": "hoch",
-  "h": "Wegegeld §8 unverändert angenommen"
  },
  {
   "kind": "je",
