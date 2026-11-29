@@ -97,6 +97,12 @@ export function App() {
     for (const b of befunde) { const k = b.typ + '|' + b.code + '|' + b.mit; const o = g.get(k) ?? { key: k, typ: b.typ, code: b.code, mit: b.mit, list: [], cent: 0 }; o.list.push(b); o.cent += b.cent; g.set(k, o); }
     return [...g.values()].sort((x, y) => y.cent - x.cent);
   }, [befunde]);
+  const zeitraum = useMemo(() => {
+    const d = items.map(i => i.date).sort();
+    if (!d.length) return null;
+    const mo = (s: string) => +s.slice(0, 4) * 12 + +s.slice(5, 7);
+    return { von: d[0], bis: d.at(-1)!, monate: Math.max(1, mo(d.at(-1)!) - mo(d[0]) + 1) };
+  }, [items]);
   const invHead = (key: InvKey, t: string, cls = '') => (
     <th className={cls} aria-sort={invSort.key === key ? (invSort.desc ? 'descending' : 'ascending') : 'none'}>
       <button className="th" onClick={() => setInvSort(s => (s.key === key ? { key, desc: !s.desc } : { key, desc: key === 'a' || key === 'b' || key === 'bo' || key === 'n' }))}>{t}{invSort.key === key && <Arrow d={invSort.desc ? -1 : 1} plain />}</button>
@@ -212,6 +218,7 @@ export function App() {
           <div className="settings">
             <label>Faktor auf GOÄneu-Satz (Vereinbarung §2)<input type="number" step="0.1" min="1" value={faktor} onChange={e => setFaktor(+e.target.value || 1)} /></label>
             <label>Monate in den Daten<input type="number" min="1" value={monate} onChange={e => setMonate(Math.max(1, +e.target.value || 1))} /></label>
+            {zeitraum && <p>Leistungstage von {dDate(zeitraum.von)} bis {dDate(zeitraum.bis)} (etwa {zeitraum.monate} Kalendermonate). Einzelne Leistungstage können weit zurückliegen; stelle die Monate nach den abgerechneten Zeiträumen ein. <button className="mini" onClick={() => setMonate(zeitraum.monate)}>{zeitraum.monate} Monate übernehmen</button></p>}
             <p>Unsichere Zuordnung (niedrig, ungemappt) im nicht optimierten Ergebnis: <b className={unsicher < 0 ? 'neg' : 'pos'}>{sgn(unsicher)}</b>. Die Zuordnung alt → neu ist eine fachliche Einschätzung und gehört geprüft.</p>
           </div>
           <h2>Größte Abweichungen</h2>

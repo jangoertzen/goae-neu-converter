@@ -260,6 +260,38 @@
  {
   "kind": "je",
   "wenn": [
+   "56"
+  ],
+  "dann": [
+   {
+    "nr": "206",
+    "menge": 2
+   }
+  ],
+  "s": "niedrig",
+  "h": "Verweilgebühr je 30 min = 2x Nr. 206 je 15 min"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "644"
+  ],
+  "dann": [
+   {
+    "nr": "1266",
+    "menge": 1
+   },
+   {
+    "nr": "1314",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Duplex Extremitätenarterien mit Frequenzanalyse: 1266 + Zuschlag 1314"
+ },
+ {
+  "kind": "je",
+  "wenn": [
    "1"
   ],
   "dann": [
@@ -1652,6 +1684,266 @@
   ],
   "s": "hoch",
   "h": "Magnesium"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "15"
+  ],
+  "dann": [
+   {
+    "nr": "22",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Einleitung/Koordination therapeutischer und sozialer Maßnahmen (1x je Kalenderhalbjahr)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "33"
+  ],
+  "dann": [
+   {
+    "nr": "100",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Patientenschulung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "48"
+  ],
+  "dann": [
+   {
+    "nr": "202",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Heimbesuch"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "510"
+  ],
+  "dann": [
+   {
+    "nr": "2000",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Übungsbehandlung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "801"
+  ],
+  "dann": [
+   {
+    "nr": "4400",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "psychiatrische Untersuchung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "857"
+  ],
+  "dann": [
+   {
+    "nr": "1400",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "orientierende Testverfahren"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2003"
+  ],
+  "dann": [
+   {
+    "nr": "5904",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "große Wunde ohne Verschluss"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2004"
+  ],
+  "dann": [
+   {
+    "nr": "5905",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "große Wunde mit Naht"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2006"
+  ],
+  "dann": [
+   {
+    "nr": "5910",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Wunddebridement"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A34"
+  ],
+  "dann": [
+   {
+    "nr": "2",
+    "menge": 1
+   },
+   {
+    "nr": "2",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Beratung zur Patientenverfügung (analog 34): 2x Beratung je 10 min"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3937"
+  ],
+  "dann": [
+   {
+    "nr": "11899",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "D-Dimer"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3552"
+  ],
+  "dann": [
+   {
+    "nr": "11092",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Retikulozyten"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3582"
+  ],
+  "dann": [
+   {
+    "nr": "11054",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Bilirubin direkt"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3620"
+  ],
+  "dann": [
+   {
+    "nr": "11062",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Eisen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3530"
+  ],
+  "dann": [
+   {
+    "nr": "11102",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Thromboplastinzeit"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3741"
+  ],
+  "dann": [
+   {
+    "nr": "12656",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "CRP"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3531"
+  ],
+  "dann": [
+   {
+    "nr": "11037",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Urinsediment"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W2"
+  ],
+  "dann": "behalten",
+  "s": "hoch",
+  "h": "Wegegeld §8 unverändert angenommen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W1N"
+  ],
+  "dann": "behalten",
+  "s": "hoch",
+  "h": "Wegegeld §8 unverändert angenommen"
  },
  {
   "kind": "je",

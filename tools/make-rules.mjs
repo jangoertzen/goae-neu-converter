@@ -56,11 +56,22 @@ const L = [
   ['3587', ['11052'], 'hoch', 'AP'], ['3588', ['11053'], 'hoch', 'Amylase'], ['3590', ['11060'], 'hoch', 'CK'], ['3591', ['11061'], 'hoch', 'CK-MB'], ['3592', ['11063'], 'hoch', 'GGT'], ['3593', ['12930'], 'hoch', 'GLDH'],
   ['3594', ['11066'], 'hoch', 'GOT'], ['3595', ['11067'], 'hoch', 'GPT'], ['3597', ['11074'], 'hoch', 'LDH'], ['3598', ['11076'], 'hoch', 'Lipase'], ['3605', ['11100'], 'hoch', 'PTT'], ['3606', ['11101'], 'hoch', 'Thrombinzeit'],
   ['3607', ['11102'], 'hoch', 'Quick'], ['3621', ['11077'], 'hoch', 'Magnesium'],
+  // aus den weiteren Abrechnungsdateien ergänzt
+  ['15', ['22'], 'mittel', 'Einleitung/Koordination therapeutischer und sozialer Maßnahmen (1x je Kalenderhalbjahr)'], ['33', ['100'], 'mittel', 'Patientenschulung'],
+  ['48', ['202'], 'niedrig', 'Heimbesuch'], ['510', ['2000'], 'mittel', 'Übungsbehandlung'],
+  ['801', ['4400'], 'mittel', 'psychiatrische Untersuchung'], ['857', ['1400'], 'mittel', 'orientierende Testverfahren'],
+  ['2003', ['5904'], 'mittel', 'große Wunde ohne Verschluss'], ['2004', ['5905'], 'mittel', 'große Wunde mit Naht'], ['2006', ['5910'], 'mittel', 'Wunddebridement'],
+  ['A34', ['2', '2'], 'niedrig', 'Beratung zur Patientenverfügung (analog 34): 2x Beratung je 10 min'],
+  ['3937', ['11899'], 'mittel', 'D-Dimer'], ['3552', ['11092'], 'hoch', 'Retikulozyten'], ['3582', ['11054'], 'hoch', 'Bilirubin direkt'], ['3620', ['11062'], 'hoch', 'Eisen'],
+  ['3530', ['11102'], 'hoch', 'Thromboplastinzeit'], ['3741', ['12656'], 'hoch', 'CRP'], ['3531', ['11037'], 'hoch', 'Urinsediment'],
+  ['W2', 'behalten', 'hoch', 'Wegegeld §8 unverändert angenommen'], ['W1N', 'behalten', 'hoch', 'Wegegeld §8 unverändert angenommen'],
   ['W1', 'behalten', 'hoch', 'Wegegeld §8 unverändert angenommen'], ['porto1', 'behalten', 'hoch', 'Porto/Auslagen unverändert'],
   ['A', 'behalten', 'niedrig', 'Zuschlag A: GOÄneu hat andere Zuschlagslogik (500–504) - hier unverändert angenommen'],
 ];
 braucht('404', ['1314'], ['1301', '1303', '1204', '1217', '1222', '1243', '1245', '1250', '1257', '1263', '1265', '1266', '1272', '1304', '1330', '1230'], 'mittel', 'Spektralanalyse-Zuschlag 1314 nur zusammen mit Doppler-/Echo-Hauptleistung am selben Tag, sonst kein Pendant');
 R.push({ kind: 'je', wenn: ['424A'], braucht: ['1200', '1202', '1208', '1217', '1223', '1231', '1232', '1234', '1235', '1237', '1238', '1239', '1240', '1292', '1293', '1294', '1295', '1297'], dann: [{ nr: '1298', menge: 1 }], sonst: [{ nr: '1200', menge: 1 }, { nr: '1298', menge: 1 }], s: 'mittel', h: 'UGFF = Ultraschall-Leberfettquantifizierung: Zuschlag 1298 (Elastographie/Attenuation Imaging) zur Sono-Basis 1200/1223 am selben Tag; ohne Basis 1200 + 1298. 3246 wäre neben 1298 ausgeschlossen. Als Analogleistung entfällt, da im Katalog benannt.' });
+R.push({ kind: 'je', wenn: ['56'], dann: [{ nr: '206', menge: 2 }], s: 'niedrig', h: 'Verweilgebühr je 30 min = 2x Nr. 206 je 15 min' });
+R.push({ kind: 'je', wenn: ['644'], dann: [{ nr: '1266', menge: 1 }, { nr: '1314', menge: 1 }], s: 'mittel', h: 'Duplex Extremitätenarterien mit Frequenzanalyse: 1266 + Zuschlag 1314' });
 for (const [alt, neu, s, h] of L) {
   if (Array.isArray(neu)) mk('je', [alt], neu, s, h);
   else R.push({ kind: 'je', wenn: [alt], dann: neu, s, h });

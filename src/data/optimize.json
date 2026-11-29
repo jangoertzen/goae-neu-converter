@@ -72,7 +72,8 @@
    "1211?Nebenschild|Lymphknoten",
    "1245?carotis|vertebral|subclav",
    "1248?^(?=[\\s\\S]*subclav)(?=[\\s\\S]*(carotis|vertebral))",
-   "1221?Pleura"
+   "1221?Pleura",
+   "1272?venöse|Venen|Vene "
   ],
   "h": "Die alte Mehrorgansonographie (je Organ) wird neu je Region abgerechnet: Halsweichteile 1211/1212, Karotis/Vertebralis 1245 (+ Subclavia-Zuschlag 1248), Thorax 1221. Basiskonvertierung setzt nur 1× 1200 an."
  },
