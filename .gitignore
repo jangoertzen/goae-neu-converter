@@ -1,0 +1,10 @@
+node_modules
+dist
+*.dat
+*.pdf
+data-src
+.impeccable/
+docs/dat-statistik.md
+scripts/
+src/lib/
+.codegraph/

@@ -1,0 +1,143 @@
+[
+ {
+  "id": "sd-farbdoppler",
+  "name": "Schilddrüse: Farbdoppler-Zuschlag 1214",
+  "typ": "belegt",
+  "op": "add",
+  "hat": [
+   "1208"
+  ],
+  "altHat": [
+   "401",
+   "405",
+   "406"
+  ],
+  "nicht": [
+   "1214"
+  ],
+  "dann": [
+   "1214"
+  ],
+  "h": "In der alten GOÄ wurde Duplex-/Farbzuschlag zur Schilddrüsen-Sono berechnet; neu ist der Zuschlag 1214 vorgesehen (nur mit Farbdoppler-Untersuchung)."
+ },
+ {
+  "id": "abd-weitere-organe",
+  "name": "Abdomen-Sono: weitere Organe 1224",
+  "typ": "belegt",
+  "op": "add",
+  "hat": [
+   "1223"
+  ],
+  "text": "Darm|Magen|Blase|Prostata|Lymph|Nebenniere|Retroperit",
+  "nicht": [
+   "1224"
+  ],
+  "dann": [
+   "1224"
+  ],
+  "h": "Zuschlag für Sonographie weiterer abdominaler Organe, wenn über Leber/Niere/Milz/Pankreas hinaus untersucht wurde (Text der Rechnung nennt weitere Organe)."
+ },
+ {
+  "id": "carotis-duplex",
+  "name": "Hirnversorgende Gefäße: Duplex statt CW-Doppler (1245 + 1246)",
+  "typ": "belegt",
+  "op": "replace",
+  "hat": [
+   "1244"
+  ],
+  "text": "Farb|Duplex|Frequenzanalyse",
+  "ersetze": [
+   "1244"
+  ],
+  "dann": [
+   "1245",
+   "1246",
+   "1314?Frequenzanalyse"
+  ],
+  "h": "Wurde farbkodiert/duplex untersucht, ist 1245 + Zuschlag 1246 höher bewertet als reine CW-Doppler-Untersuchung 1244 (nicht nebeneinander). Mit Frequenzanalyse zusätzlich Spektralanalyse-Zuschlag 1314."
+ },
+ {
+  "id": "mehrorgan-hals",
+  "name": "Mehrorgan-Sono Hals/Gefäße: spezifische Ziffern statt 1× 1200",
+  "typ": "belegt",
+  "op": "replace",
+  "hat": [
+   "1200"
+  ],
+  "ersetze": [
+   "1200"
+  ],
+  "dann": [
+   "1212?Speicheldr",
+   "1211?Nebenschild|Lymphknoten",
+   "1245?carotis|vertebral|subclav",
+   "1248?^(?=[\\s\\S]*subclav)(?=[\\s\\S]*(carotis|vertebral))",
+   "1221?Pleura"
+  ],
+  "h": "Die alte Mehrorgansonographie (je Organ) wird neu je Region abgerechnet: Halsweichteile 1211/1212, Karotis/Vertebralis 1245 (+ Subclavia-Zuschlag 1248), Thorax 1221. Basiskonvertierung setzt nur 1× 1200 an."
+ },
+ {
+  "id": "tel-beratung",
+  "name": "Kurze Information mit Beratung: 4 statt 14",
+  "typ": "potenzial",
+  "op": "replace",
+  "hat": [
+   "14"
+  ],
+  "textNicht": "Rezept|Überweisung|Befund",
+  "ersetze": [
+   "14"
+  ],
+  "dann": [
+   "4"
+  ],
+  "h": "Alte Ziffer 2 (kurze Information, auch telefonisch) ohne Rezept/Überweisung: wenn der Arzt selbst telefonisch berät, ist 4 (Beratung per Telefon bis 10 min) statt 14 (Praxispersonal) abrechenbar."
+ },
+ {
+  "id": "hautkrebs",
+  "name": "Check-up: Hautkrebs-Screening 117 ergänzen",
+  "typ": "potenzial",
+  "op": "add",
+  "hat": [
+   "116"
+  ],
+  "nicht": [
+   "117"
+  ],
+  "dann": [
+   "117"
+  ],
+  "h": "Nur wenn das Hautscreening tatsächlich durchgeführt und dokumentiert wird."
+ },
+ {
+  "id": "epa",
+  "name": "ePA-Befüllung 31 je Behandlungsfall",
+  "typ": "potenzial",
+  "op": "add",
+  "scope": "rechnung",
+  "nicht": [
+   "31"
+  ],
+  "dann": [
+   "31"
+  ],
+  "h": "5 € je Behandlungsfall, nur wenn die ePA tatsächlich befüllt wurde (Patient hat ePA, Einwilligung/Widerspruch beachten)."
+ },
+ {
+  "id": "medplan",
+  "name": "Medikationsplan 24 bei Beratung",
+  "typ": "potenzial",
+  "op": "add",
+  "hat": [
+   "1"
+  ],
+  "text": "Medikament|Medikation|Dauermedikation",
+  "nicht": [
+   "24"
+  ],
+  "dann": [
+   "24"
+  ],
+  "h": "Nur bei Patienten mit mindestens drei verordneten Medikamenten und tatsächlicher Erstellung/Aktualisierung des Plans."
+ }
+]

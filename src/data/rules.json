@@ -1,0 +1,1658 @@
+[
+ {
+  "kind": "je",
+  "wenn": [
+   "29"
+  ],
+  "text": "Hautkrebs",
+  "dann": [
+   {
+    "nr": "116",
+    "menge": 1
+   },
+   {
+    "nr": "117",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Check-up + Hautkrebsscreening"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "424",
+   "405",
+   "406"
+  ],
+  "dann": [
+   {
+    "nr": "1303",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Echo 2D + cw-Doppler + Farbe = farbkodierte Doppler-Echo (inkl. 1301/1302)"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "424",
+   "406"
+  ],
+  "dann": [
+   {
+    "nr": "1303",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Echo + Farbdoppler"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "424",
+   "405"
+  ],
+  "dann": [
+   {
+    "nr": "1301",
+    "menge": 1
+   },
+   {
+    "nr": "1302",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Echo + Doppler (liegt über 1303, Einstufung vorsichtig)"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "605",
+   "605a",
+   "609"
+  ],
+  "dann": [
+   {
+    "nr": "3504",
+    "menge": 2
+   },
+   {
+    "nr": "3515",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Spirographie + Reversibilitätstest: 3504 bis zu 2x je Sitzung mit Zuschlag 3515"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "605",
+   "609"
+  ],
+  "dann": [
+   {
+    "nr": "3504",
+    "menge": 2
+   },
+   {
+    "nr": "3515",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Spirographie + Reversibilitätstest: 3504 bis zu 2x je Sitzung mit Zuschlag 3515"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "605",
+   "605a"
+  ],
+  "dann": [
+   {
+    "nr": "3504",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Spirographie inkl. Flussvolumenkurve"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "417",
+   "401"
+  ],
+  "dann": [
+   {
+    "nr": "1208",
+    "menge": 1
+   },
+   {
+    "nr": "1214",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Schilddrüsen-Sono mit Duplex = 1208 + Farbdoppler-Zuschlag 1214"
+ },
+ {
+  "kind": "kombi",
+  "wenn": [
+   "A714",
+   "A608"
+  ],
+  "dann": [
+   {
+    "nr": "1514",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Polygraphie-Bestandteile"
+ },
+ {
+  "kind": "tag",
+  "wenn": [
+   "410",
+   "411",
+   "412",
+   "413",
+   "414",
+   "415",
+   "416",
+   "418",
+   "420"
+  ],
+  "text": "Leber|Gallen|Pankreas|Milz|Nier|Aorta|cava|Magen|Darm|Blase|Prostata|Abdomen",
+  "dann": [
+   {
+    "nr": "1223",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Abdomen-Sono je Tag einmal, nur bei mindestens drei Organen (1223 verlangt Leber, Gallenwege, Pankreas, Milz, Nieren, Aorta); sonst 1200 je Organ",
+  "min": 3,
+  "volle": "Abdomen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "404"
+  ],
+  "braucht": [
+   "1301",
+   "1303",
+   "1204",
+   "1217",
+   "1222",
+   "1243",
+   "1245",
+   "1250",
+   "1257",
+   "1263",
+   "1265",
+   "1266",
+   "1272",
+   "1304",
+   "1330",
+   "1230"
+  ],
+  "dann": [
+   {
+    "nr": "1314",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Spektralanalyse-Zuschlag 1314 nur zusammen mit Doppler-/Echo-Hauptleistung am selben Tag, sonst kein Pendant"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "1"
+  ],
+  "dann": [
+   {
+    "nr": "1",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Beratung <10 min"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3"
+  ],
+  "dann": [
+   {
+    "nr": "2",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "10 min Beratung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2"
+  ],
+  "dann": [
+   {
+    "nr": "14",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Kurze Information / Wiederholungsrezept"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "4"
+  ],
+  "dann": [
+   {
+    "nr": "13",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Fremdanamnese"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "5"
+  ],
+  "dann": [
+   {
+    "nr": "15",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "symptombezogene Untersuchung (erste im Behandlungsfall 15, weitere 16)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "7"
+  ],
+  "dann": [
+   {
+    "nr": "18",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Organsystem-Untersuchung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "34"
+  ],
+  "dann": [
+   {
+    "nr": "2",
+    "menge": 1
+   },
+   {
+    "nr": "2",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Erörterung Lebensveränderung: 27 verlangt mind. 4 chronische Erkrankungen und 5 Medikamente, daher 2x Beratung je 10 min"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A70"
+  ],
+  "dann": [
+   {
+    "nr": "24",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Medikationsplan"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "70"
+  ],
+  "dann": [
+   {
+    "nr": "300",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Kurzbescheinigung / AU"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A1"
+  ],
+  "dann": [
+   {
+    "nr": "4",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Beratung per E-Mail"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "50"
+  ],
+  "dann": [
+   {
+    "nr": "202",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Hausbesuch"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "52"
+  ],
+  "dann": [
+   {
+    "nr": "203",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Personalbesuch / weiterer Patient"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "60"
+  ],
+  "dann": [
+   {
+    "nr": "207",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Konsilium"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "75"
+  ],
+  "dann": [
+   {
+    "nr": "301",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Befundbericht"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "800"
+  ],
+  "dann": [
+   {
+    "nr": "4300",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "neurologische Untersuchung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "804"
+  ],
+  "dann": [
+   {
+    "nr": "4400",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "psychiatrische Untersuchung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "375"
+  ],
+  "dann": [
+   {
+    "nr": "1000",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Schutzimpfung"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "377"
+  ],
+  "dann": [
+   {
+    "nr": "1000",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Parallelimpfung = je Gabe"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "250"
+  ],
+  "dann": [
+   {
+    "nr": "700",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Blutentnahme Vene"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "252"
+  ],
+  "dann": [
+   {
+    "nr": "704",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Injektion s.c./i.m."
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "253"
+  ],
+  "dann": [
+   {
+    "nr": "710",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Injektion i.v."
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "271"
+  ],
+  "dann": [
+   {
+    "nr": "744",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Infusion bis 30 min"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "272"
+  ],
+  "dann": [
+   {
+    "nr": "747",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Infusion >30 min"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "285"
+  ],
+  "dann": [
+   {
+    "nr": "778",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Aderlass"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "200"
+  ],
+  "dann": [
+   {
+    "nr": "600",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Verband"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2000"
+  ],
+  "dann": [
+   {
+    "nr": "5900",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "kleine Wunde ohne Verschluss"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2001"
+  ],
+  "dann": [
+   {
+    "nr": "5901",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "kleine Wunde mit Naht"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "2007"
+  ],
+  "dann": [
+   {
+    "nr": "6300",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Fäden/Klammern entfernen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "298"
+  ],
+  "dann": [
+   {
+    "nr": "787",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Abstrich mikrobiologisch"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "750"
+  ],
+  "dann": [
+   {
+    "nr": "4117",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Dermatoskopie"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A612"
+  ],
+  "dann": [
+   {
+    "nr": "4119",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Videosystem-gestützte Untersuchung von Muttermalen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "838"
+  ],
+  "dann": [
+   {
+    "nr": "4328",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "EMG"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3051"
+  ],
+  "dann": [
+   {
+    "nr": "13504",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Hirnperfusion (szintigraphisch)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "410"
+  ],
+  "dann": [
+   {
+    "nr": "1200",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Organ-Sono (nicht Abdomen)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "420"
+  ],
+  "dann": [
+   {
+    "nr": "1200",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Folge-Sono Organ (nicht Abdomen)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "417"
+  ],
+  "dann": [
+   {
+    "nr": "1208",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Schilddrüsen-Sono"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "424"
+  ],
+  "dann": [
+   {
+    "nr": "1302",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Echokardiographie 2D"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "424A"
+  ],
+  "dann": [
+   {
+    "nr": "1298",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "UGFF = Elastographie/Attenuation Imaging, Zuschlag 1298 zu Sono-Basis (3246 wäre neben 1298 ausgeschlossen)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "645"
+  ],
+  "dann": [
+   {
+    "nr": "1244",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "CW-Doppler hirnversorgende Gefäße"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "651"
+  ],
+  "dann": [
+   {
+    "nr": "2901",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "EKG"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "652"
+  ],
+  "dann": [
+   {
+    "nr": "2903",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Belastungs-EKG"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "659"
+  ],
+  "dann": [
+   {
+    "nr": "2905",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Langzeit-EKG"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "654"
+  ],
+  "dann": [
+   {
+    "nr": "2922",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Langzeit-RR"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "657"
+  ],
+  "dann": [
+   {
+    "nr": "2901",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Vektorkardiographie ist in 2901 enthalten"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A658"
+  ],
+  "dann": [
+   {
+    "nr": "2901",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Cardisiographie analog, 2901 je Sitzung nur einmal"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "605"
+  ],
+  "dann": [
+   {
+    "nr": "3504",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Spirographie"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "605a"
+  ],
+  "dann": [
+   {
+    "nr": "3504",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Flussvolumenkurve (in 3504 enthalten)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "603"
+  ],
+  "dann": [
+   {
+    "nr": "3503",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Atemwegswiderstand"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "609"
+  ],
+  "dann": "entfaellt",
+  "s": "niedrig",
+  "h": "Bronchospasmolysetest: kein eigenes Pendant"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "602"
+  ],
+  "dann": "entfaellt",
+  "s": "niedrig",
+  "h": "Oxymetrie: kein eigenes Pendant für Erwachsene"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "635"
+  ],
+  "dann": [
+   {
+    "nr": "2816",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Photoplethysmographie an mindestens vier Punkten"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "636"
+  ],
+  "dann": [
+   {
+    "nr": "13914",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Rechnungstext: analog Herzfrequenzvariabilität; neben EKG 2900/2901 ausgeschlossen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A636"
+  ],
+  "dann": [
+   {
+    "nr": "13914",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "HRV; neben EKG 2900/2901 ausgeschlossen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "637"
+  ],
+  "dann": [
+   {
+    "nr": "2824",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Pulswellenlaufzeit"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "638"
+  ],
+  "dann": [
+   {
+    "nr": "2813",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Arterien-/Venenpuls (Oszillographie)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A638"
+  ],
+  "dann": [
+   {
+    "nr": "2813",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "analog 638"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "643"
+  ],
+  "dann": [
+   {
+    "nr": "1283",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Knöchel-Arm-Index (Arteriendruckmessung aller 4 Extremitäten)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A714"
+  ],
+  "dann": [
+   {
+    "nr": "1514",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Lagesensor (Polygraphie)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A608"
+  ],
+  "dann": [
+   {
+    "nr": "1514",
+    "menge": 1
+   }
+  ],
+  "s": "niedrig",
+  "h": "Atemanstrengung (Polygraphie)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A3732"
+  ],
+  "dann": [
+   {
+    "nr": "11016",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Troponin-Schnelltest"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "401"
+  ],
+  "dann": "entfaellt",
+  "s": "niedrig",
+  "h": "Duplexzuschlag: neu nur in bestimmten Ziffern enthalten/zuschlagsfähig - prüfen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "405"
+  ],
+  "dann": "entfaellt",
+  "s": "niedrig",
+  "h": "cw-Doppler-Zuschlag"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "406"
+  ],
+  "dann": "entfaellt",
+  "s": "niedrig",
+  "h": "Farbzuschlag"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "29"
+  ],
+  "dann": [
+   {
+    "nr": "116",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Erwachsenen-Vorsorge (Check-up)"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3550"
+  ],
+  "dann": [
+   {
+    "nr": "11090",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Blutbild"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3551"
+  ],
+  "dann": [
+   {
+    "nr": "11091",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Leukozyten-Diff."
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3501"
+  ],
+  "dann": [
+   {
+    "nr": "11000",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "BSG"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3511"
+  ],
+  "dann": [
+   {
+    "nr": "11751",
+    "menge": 1
+   }
+  ],
+  "s": "mittel",
+  "h": "Urin-Teststreifen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3560"
+  ],
+  "dann": [
+   {
+    "nr": "11065",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Glukose"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3561"
+  ],
+  "dann": [
+   {
+    "nr": "11068",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "HbA1c"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3555"
+  ],
+  "dann": [
+   {
+    "nr": "11056",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Calcium"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3556"
+  ],
+  "dann": [
+   {
+    "nr": "11057",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Chlorid"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3557"
+  ],
+  "dann": [
+   {
+    "nr": "11072",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Kalium"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3558"
+  ],
+  "dann": [
+   {
+    "nr": "11078",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Natrium"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3562"
+  ],
+  "dann": [
+   {
+    "nr": "11058",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Cholesterin"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3563"
+  ],
+  "dann": [
+   {
+    "nr": "11071",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "HDL"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3564"
+  ],
+  "dann": [
+   {
+    "nr": "11075",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "LDL"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3565"
+  ],
+  "dann": [
+   {
+    "nr": "11083",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Triglyzeride"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3570"
+  ],
+  "dann": [
+   {
+    "nr": "11051",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Albumin"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3571"
+  ],
+  "dann": [
+   {
+    "nr": "12661",
+    "menge": 1
+   },
+   {
+    "nr": "12663",
+    "menge": 1
+   },
+   {
+    "nr": "12664",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "IgA + IgG + IgM je Immunglobulin"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3572"
+  ],
+  "dann": [
+   {
+    "nr": "12699",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "IgE"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3573"
+  ],
+  "dann": [
+   {
+    "nr": "11064",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Gesamteiweiß"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3574"
+  ],
+  "dann": [
+   {
+    "nr": "11080",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Eiweißelektrophorese"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3580"
+  ],
+  "dann": [
+   {
+    "nr": "11079",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Phosphat"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3581"
+  ],
+  "dann": [
+   {
+    "nr": "11055",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Bilirubin ges."
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3583"
+  ],
+  "dann": [
+   {
+    "nr": "11069",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Harnsäure"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3584"
+  ],
+  "dann": [
+   {
+    "nr": "11070",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Harnstoff"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3585"
+  ],
+  "dann": [
+   {
+    "nr": "11073",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Kreatinin"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3587"
+  ],
+  "dann": [
+   {
+    "nr": "11052",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "AP"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3588"
+  ],
+  "dann": [
+   {
+    "nr": "11053",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Amylase"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3590"
+  ],
+  "dann": [
+   {
+    "nr": "11060",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "CK"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3591"
+  ],
+  "dann": [
+   {
+    "nr": "11061",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "CK-MB"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3592"
+  ],
+  "dann": [
+   {
+    "nr": "11063",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "GGT"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3593"
+  ],
+  "dann": [
+   {
+    "nr": "12930",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "GLDH"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3594"
+  ],
+  "dann": [
+   {
+    "nr": "11066",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "GOT"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3595"
+  ],
+  "dann": [
+   {
+    "nr": "11067",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "GPT"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3597"
+  ],
+  "dann": [
+   {
+    "nr": "11074",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "LDH"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3598"
+  ],
+  "dann": [
+   {
+    "nr": "11076",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Lipase"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3605"
+  ],
+  "dann": [
+   {
+    "nr": "11100",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "PTT"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3606"
+  ],
+  "dann": [
+   {
+    "nr": "11101",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Thrombinzeit"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3607"
+  ],
+  "dann": [
+   {
+    "nr": "11102",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Quick"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "3621"
+  ],
+  "dann": [
+   {
+    "nr": "11077",
+    "menge": 1
+   }
+  ],
+  "s": "hoch",
+  "h": "Magnesium"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "W1"
+  ],
+  "dann": "behalten",
+  "s": "hoch",
+  "h": "Wegegeld §8 unverändert angenommen"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "porto1"
+  ],
+  "dann": "behalten",
+  "s": "hoch",
+  "h": "Porto/Auslagen unverändert"
+ },
+ {
+  "kind": "je",
+  "wenn": [
+   "A"
+  ],
+  "dann": "behalten",
+  "s": "niedrig",
+  "h": "Zuschlag A: GOÄneu hat andere Zuschlagslogik (500–504) - hier unverändert angenommen"
+ }
+]
