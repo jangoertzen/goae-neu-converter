@@ -13,7 +13,9 @@ export type Rule = {
   h: string;
 };
 export type Cat = Record<string, { t: string; euro: number }>;
+export type Fund = { typ: 'ausschluss' | 'kapitelB' | 'limit'; code: string; mit: string; cent: number }; // von der Umrechnung gestrichene Leistung
 export type Item = {
+  fund?: Fund[];
   inv: string; date: string; alt: { nr: string; cent: number }[]; neu: { nr: string; cent: number }[];
   altCent: number; neuCent: number; s: Rule['s'] | 'ungemappt'; h: string; key: string; text: string; grp: string; // grp: Zeilenschlüssel der Ziffernliste
 };
@@ -104,23 +106,30 @@ export function convert(invoices: Invoice[], rules: Rule[], cat: Cat, faktor = 1
 }
 
 // Abrechnungsgrenzen je Tag: Höchstzahl je Sitzung, Ausschlüsse ("nicht neben") und Kapitel-B-Sperre bei 116/117.
+// Gestrichene Leistungen werden als Fund am Item vermerkt (Tab "Prüfung").
 function limits(day: Item[], excl: Record<string, string[]>, maxPerDay: (nr: string, day: Set<string>) => number) {
-  const drop = (i: Item, keep: (n: { nr: string }) => boolean, why: string) => {
-    const k = i.neu.filter(keep);
-    if (k.length !== i.neu.length) { i.neu = k; i.neuCent = k.reduce((a, x) => a + x.cent, 0); i.h += ` (${why})`; }
+  const drop = (i: Item, why: (n: { nr: string }) => { typ: Fund['typ']; mit: string; text: string } | null) => {
+    const keep: Item['neu'] = [];
+    for (const n of i.neu) {
+      const w = why(n);
+      if (!w) { keep.push(n); continue; }
+      (i.fund ??= []).push({ typ: w.typ, code: n.nr, mit: w.mit, cent: n.cent });
+      i.h += ` (${w.text})`;
+    }
+    if (keep.length !== i.neu.length) { i.neu = keep; i.neuCent = keep.reduce((a, x) => a + x.cent, 0); }
   };
   const present = () => new Set(day.filter(i => i.s !== 'ungemappt').flatMap(i => i.neu.map(n => n.nr)));
   const have = present();
-  if (have.has('116') || have.has('117'))
-    for (const i of day) drop(i, n => !KAPITEL_B.has(n.nr), 'neben 116/117 nicht berechnungsfähig');
+  const check = have.has('116') ? '116' : have.has('117') ? '117' : '';
+  if (check) for (const i of day) drop(i, n => (KAPITEL_B.has(n.nr) ? { typ: 'kapitelB', mit: check, text: `neben ${check} nicht berechnungsfähig` } : null));
   for (const i of day) { // Ausschlüsse nach den Legenden
     if (i.s === 'ungemappt') continue;
     const now = present();
-    drop(i, n => !(excl[n.nr] ?? []).some(x => now.has(x)), 'laut Legende neben anderer Leistung nicht berechnungsfähig');
+    drop(i, n => { const hit = (excl[n.nr] ?? []).filter(x => now.has(x)); return hit.length ? { typ: 'ausschluss', mit: hit.join(', '), text: 'laut Legende neben anderer Leistung nicht berechnungsfähig' } : null; });
   }
   const count = new Map<string, number>(), dayCodes = present();
   for (const i of day) {
     if (i.s === 'ungemappt') continue;
-    drop(i, n => { const c = (count.get(n.nr) ?? 0) + 1; count.set(n.nr, c); return c <= maxPerDay(n.nr, dayCodes); }, 'je Sitzung begrenzt');
+    drop(i, n => { const c = (count.get(n.nr) ?? 0) + 1; count.set(n.nr, c); return c <= maxPerDay(n.nr, dayCodes) ? null : { typ: 'limit', mit: String(maxPerDay(n.nr, dayCodes)) + 'x je Sitzung', text: 'je Sitzung begrenzt' }; });
   }
 }

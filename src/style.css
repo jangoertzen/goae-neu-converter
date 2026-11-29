@@ -70,3 +70,4 @@ td:first-child{overflow-wrap:break-word;hyphens:auto}
 tr.detail>td{background:var(--wash2);padding:0 0 0 24px}.dt{width:100%}.dt th{position:static;background:transparent}
 .dt .optrow td{background:#eef7f2}
 @media (max-width:900px){.rt th:nth-child(2),.rt td:nth-child(2),.rt th:nth-child(5),.rt td:nth-child(5),.rt th:nth-child(6),.rt td:nth-child(6){display:none}}
+@media (max-width:900px){.ft th:nth-child(3),.ft td:nth-child(3),.ft th:nth-child(6),.ft td:nth-child(6){display:none}}

@@ -3,6 +3,7 @@ import { parsePadChecked, type Invoice } from './pad.ts';
 import { convert, type Cat, type Rule } from './convert.ts';
 import { ziffernRows, type Row } from './ziffern.ts';
 import { optimize, type OptRule } from './optimize.ts';
+import { pruefen, TYP, type Befund } from './pruefung.ts';
 import catalog from './data/goae-neu.json';
 import defaultRules from './data/rules.json';
 import optRules from './data/optimize.json';
@@ -12,7 +13,7 @@ const eur = (c: number) => (c / 100).toLocaleString('de-DE', { style: 'currency'
 const sgn = (c: number) => (c > 0 ? '+' : c < 0 ? '−' : '') + eur(Math.abs(c));
 const LS = 'goae-rules';
 const loadRules = (): Rule[] => { try { return JSON.parse(localStorage.getItem(LS) ?? '') ?? defaultRules; } catch { return defaultRules as Rule[]; } };
-const TABS = ['Befund', 'Ziffern', 'Rechnungen', 'Optimierung', 'Zuordnung', 'Eingabe'] as const;
+const TABS = ['Befund', 'Ziffern', 'Rechnungen', 'Prüfung', 'Optimierung', 'Zuordnung', 'Eingabe'] as const;
 type Tab = (typeof TABS)[number];
 type Sort = 'd' | 'a' | 'b' | 'n';
 
@@ -50,6 +51,7 @@ export function App() {
   const [loading, setLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [openInv, setOpenInv] = useState<string[]>([]);
+  const [openFund, setOpenFund] = useState<string[]>([]);
   type InvKey = 'id' | 'd1' | 'n' | 'a' | 'b' | 'dn' | 'bo' | 'do';
   const [invSort, setInvSort] = useState<{ key: InvKey; desc: boolean }>({ key: 'do', desc: false }); // Standard: größte Verluste zuerst
   const [onlyLoss, setOnlyLoss] = useState(false);
@@ -89,6 +91,12 @@ export function App() {
     });
   }, [invRows, invSort, onlyLoss]);
   const maxInv = Math.max(1, ...invRows.map(r => Math.abs(r.b + r.opt - r.a)));
+  const befunde = useMemo(() => pruefen(items, cat), [items]);
+  const fundGroups = useMemo(() => {
+    const g = new Map<string, { key: string; typ: Befund['typ']; code: string; mit: string; list: Befund[]; cent: number }>();
+    for (const b of befunde) { const k = b.typ + '|' + b.code + '|' + b.mit; const o = g.get(k) ?? { key: k, typ: b.typ, code: b.code, mit: b.mit, list: [], cent: 0 }; o.list.push(b); o.cent += b.cent; g.set(k, o); }
+    return [...g.values()].sort((x, y) => y.cent - x.cent);
+  }, [befunde]);
   const invHead = (key: InvKey, t: string, cls = '') => (
     <th className={cls} aria-sort={invSort.key === key ? (invSort.desc ? 'descending' : 'ascending') : 'none'}>
       <button className="th" onClick={() => setInvSort(s => (s.key === key ? { key, desc: !s.desc } : { key, desc: key === 'a' || key === 'b' || key === 'bo' || key === 'n' }))}>{t}{invSort.key === key && <Arrow d={invSort.desc ? -1 : 1} plain />}</button>
@@ -273,6 +281,26 @@ export function App() {
               );
             })}
             {!shownInv.length && <tr><td colSpan={10} className="empty">Keine Rechnungen entsprechen dem Filter.</td></tr>}</tbody>
+          </table></div>
+        </> : <p className="empty">Lade zuerst eine Datei im Kopfbereich.</p>)}
+
+        {tab === 'Prüfung' && (loaded ? <>
+          <p className="note">Prüft die umgerechneten Rechnungen auf verbotene Kombinationen und Höchstzahlen laut Katalog (diese Leistungen sind in der Umrechnung bereits gestrichen) und sucht Lücken: Zuschläge, die in deinen eigenen Daten regelmäßig zu einer Leistung berechnet werden, aber an anderen Tagen fehlen. Je mehr Rechnungen geladen sind, desto aussagekräftiger sind die Lücken.</p>
+          <p className="sum">Gestrichen: <b className="neg">{eur(befunde.filter(b => b.typ !== 'luecke').reduce((s, b) => s + b.cent, 0))}</b> in {befunde.filter(b => b.typ !== 'luecke').length} Fällen · Mögliche Lücken: <b className="pos">{eur(befunde.filter(b => b.typ === 'luecke').reduce((s, b) => s + b.cent, 0))}</b> in {befunde.filter(b => b.typ === 'luecke').length} Fällen</p>
+          <div className="tw"><table className="ft">
+            <thead><tr><th>Befund</th><th>Ziffer</th><th>Gegenstück</th><th className="n">Fälle</th><th className="n">Betrag</th><th>Erläuterung</th></tr></thead>
+            <tbody>{fundGroups.map(g => { const isOpen = openFund.includes(g.key); return (
+              <Fragment key={g.key}>
+                <tr>
+                  <td><button className="tog" aria-expanded={isOpen} onClick={() => setOpenFund(o => (isOpen ? o.filter(x => x !== g.key) : [...o, g.key]))}><Chevron open={isOpen} />{TYP[g.typ]}</button></td>
+                  <td className="nr">{g.code}</td><td>{g.mit}</td><td className="n">{g.list.length}</td>
+                  <td className={'n ' + (g.typ === 'luecke' ? 'pos' : 'neg')}>{g.typ === 'luecke' ? '+' : '−'}{eur(g.cent)}</td>
+                  <td className="why">{g.list[0].text.replace(/\s+/g, ' ').slice(0, 160)}</td>
+                </tr>
+                {isOpen && <tr className="detail"><td colSpan={6}><table className="dt"><thead><tr><th>Rechnung</th><th>Tag</th><th className="n">Betrag</th></tr></thead>
+                  <tbody>{g.list.slice(0, 200).map((b, i) => <tr key={i}><td>{b.inv}</td><td>{dDate(b.date)}</td><td className="n">{eur(b.cent)}</td></tr>)}{g.list.length > 200 && <tr><td colSpan={3} className="empty">… und {g.list.length - 200} weitere</td></tr>}</tbody></table></td></tr>}
+              </Fragment>); })}
+              {!fundGroups.length && <tr><td colSpan={6} className="empty">Keine Auffälligkeiten gefunden.</td></tr>}</tbody>
           </table></div>
         </> : <p className="empty">Lade zuerst eine Datei im Kopfbereich.</p>)}
 
