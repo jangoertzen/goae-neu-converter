@@ -1,5 +1,5 @@
-import { Fragment, useMemo, useState } from 'react';
-import { parsePad, type Invoice } from './pad.ts';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { parsePadChecked, type Invoice } from './pad.ts';
 import { convert, type Cat, type Rule } from './convert.ts';
 import { ziffernRows, type Row } from './ziffern.ts';
 import { optimize, type OptRule } from './optimize.ts';
@@ -12,7 +12,7 @@ const eur = (c: number) => (c / 100).toLocaleString('de-DE', { style: 'currency'
 const sgn = (c: number) => (c > 0 ? '+' : c < 0 ? '−' : '') + eur(Math.abs(c));
 const LS = 'goae-rules';
 const loadRules = (): Rule[] => { try { return JSON.parse(localStorage.getItem(LS) ?? '') ?? defaultRules; } catch { return defaultRules as Rule[]; } };
-const TABS = ['Befund', 'Ziffern', 'Optimierung', 'Zuordnung', 'Eingabe'] as const;
+const TABS = ['Befund', 'Ziffern', 'Rechnungen', 'Optimierung', 'Zuordnung', 'Eingabe'] as const;
 type Tab = (typeof TABS)[number];
 type Sort = 'd' | 'a' | 'b' | 'n';
 
@@ -46,6 +46,14 @@ export function App() {
   const [off, setOff] = useState<string[]>((optRules as OptRule[]).filter(r => r.typ === 'potenzial').map(r => r.id));
   const [manual, setManual] = useState('');
   const [err, setErr] = useState('');
+  const [notices, setNotices] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [openInv, setOpenInv] = useState<string[]>([]);
+  type InvKey = 'id' | 'd1' | 'n' | 'a' | 'b' | 'dn' | 'bo' | 'do';
+  const [invSort, setInvSort] = useState<{ key: InvKey; desc: boolean }>({ key: 'do', desc: false }); // Standard: größte Verluste zuerst
+  const [onlyLoss, setOnlyLoss] = useState(false);
+  const loadRef = useRef<(f: File[]) => void>(() => {});
 
   const items = useMemo(() => convert(invoices, rules, cat, faktor), [invoices, rules, faktor]);
   const sugAll = useMemo(() => optimize(items, optRules as OptRule[], cat, faktor), [items, faktor]);
@@ -61,19 +69,55 @@ export function App() {
     return rows.filter(r => filter === 'alle' || r.s === filter).sort((x, y) => (desc ? k(y) - k(x) : k(x) - k(y)));
   }, [rows, filter, sort, desc]);
   const max = Math.max(1, ...rows.map(r => Math.abs(r.b - r.a)), ...sug.map(x => x.deltaCent));
+  const invRows = useMemo(() => {
+    const m = new Map<string, { id: string; n: number; a: number; b: number; opt: number; d1: string; d2: string; items: typeof items; sug: typeof sug }>();
+    for (const i of items) {
+      const r = m.get(i.inv) ?? { id: i.inv, n: 0, a: 0, b: 0, opt: 0, d1: i.date, d2: i.date, items: [], sug: [] };
+      r.n += i.alt.length; r.a += i.altCent; r.b += i.neuCent; r.items.push(i);
+      if (i.date < r.d1) r.d1 = i.date; if (i.date > r.d2) r.d2 = i.date;
+      m.set(i.inv, r);
+    }
+    for (const s of sug) { const r = m.get(s.inv); if (r) { r.opt += s.deltaCent; r.sug.push(s); } }
+    return [...m.values()];
+  }, [items, sug]);
+  const shownInv = useMemo(() => {
+    const val = (r: (typeof invRows)[0]): number | string => ({ id: r.id, d1: r.d1, n: r.n, a: r.a, b: r.b, dn: r.b - r.a, bo: r.b + r.opt, do: r.b + r.opt - r.a })[invSort.key];
+    const v = invRows.filter(r => !onlyLoss || r.b + r.opt < r.a);
+    return v.sort((x, y) => {
+      const p = val(x), q = val(y), c = typeof p === 'string' ? p.localeCompare(q as string) : (p as number) - (q as number);
+      return (invSort.desc ? -c : c) || x.id.localeCompare(y.id);
+    });
+  }, [invRows, invSort, onlyLoss]);
+  const maxInv = Math.max(1, ...invRows.map(r => Math.abs(r.b + r.opt - r.a)));
+  const invHead = (key: InvKey, t: string, cls = '') => (
+    <th className={cls} aria-sort={invSort.key === key ? (invSort.desc ? 'descending' : 'ascending') : 'none'}>
+      <button className="th" onClick={() => setInvSort(s => (s.key === key ? { key, desc: !s.desc } : { key, desc: key === 'a' || key === 'b' || key === 'bo' || key === 'n' }))}>{t}{invSort.key === key && <Arrow d={invSort.desc ? -1 : 1} plain />}</button>
+    </th>
+  );
+  const dDate = (s: string) => s.split('-').reverse().join('.');
   const optRows = useMemo(() => (optRules as OptRule[]).filter(r => !off.includes(r.id)).map(r => {
     const m = sug.filter(x => x.rule === r.id); return { r, n: m.length, d: m.reduce((a, x) => a + x.deltaCent, 0) };
   }).filter(x => x.n), [sug, off]);
 
-  async function load(files: FileList | null) {
-    if (!files?.length) return;
-    setErr('');
+  async function load(list: FileList | File[] | null) {
+    const files = list ? [...list] : [];
+    if (!files.length) return;
+    setErr(''); setNotices([]); setLoading(true);
     try {
-      const all: Invoice[] = [];
-      for (const f of files) all.push(...parsePad(new Uint8Array(await f.arrayBuffer())));
-      if (!all.length) throw new Error('Keine Rechnungen erkannt. Erwartet wird eine PAD-Datei mit den Satzarten 200 und 700.');
-      setInvoices(all); setFileInfo([...files].map(f => f.name).join(', ')); setTab('Befund');
-    } catch (e) { setErr(String((e as Error).message ?? e)); }
+      const all = new Map<string, Invoice>(invoices.map(v => [v.id, v])), warn: string[] = []; // neue Dateien werden zu den geladenen hinzugefügt
+      let dup = 0;
+      for (const f of files) {
+        const { invoices: inv, warnings } = parsePadChecked(new Uint8Array(await f.arrayBuffer()));
+        if (!inv.length) throw new Error(`„${f.name}“ enthält keine Rechnungen. Erwartet wird die PAD-Abrechnungsdatei aus Tomedo (Satzarten 200 und 700), keine PDF- oder Textdatei.`);
+        warnings.forEach(w => warn.push(files.length > 1 ? `${f.name}: ${w}` : w));
+        for (const v of inv) { if (all.has(v.id)) dup++; else all.set(v.id, v); }
+      }
+      if (dup) warn.push(`${dup} doppelte Rechnungen (gleiche Rechnungsnummer schon geladen) wurden nur einmal gezählt.`);
+      setInvoices([...all.values()]); setFileInfo(prev => [prev, ...files.map(f => f.name)].filter(Boolean).join(', ')); setNotices(warn); setTab('Befund');
+    } catch (e) {
+      // Bisherige Daten bleiben bestehen; die Meldung sagt das ausdrücklich.
+      setErr(String((e as Error).message ?? e) + (invoices.length ? ' Die zuvor geladenen Daten bleiben unverändert.' : ''));
+    } finally { setLoading(false); }
   }
   function addManual() {
     const lines = manual.split('\n').map(l => l.trim().split(/[;\t]/)).filter(c => c[0]).map(c => ({
@@ -125,18 +169,30 @@ export function App() {
     </table></div>
   );
 
+  loadRef.current = load;
+  useEffect(() => { // Datei ins Fenster ziehen: sonst öffnet der Browser sie und die App geht verloren
+    const stop = (e: DragEvent) => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); setDragging(e.type !== 'drop' && e.type !== 'dragleave'); } };
+    const drop = (e: DragEvent) => { stop(e); if (e.dataTransfer?.files.length) loadRef.current([...e.dataTransfer.files]); };
+    const leave = (e: DragEvent) => { if (!e.relatedTarget) setDragging(false); };
+    addEventListener('dragover', stop); addEventListener('dragenter', stop); addEventListener('drop', drop); addEventListener('dragleave', leave);
+    return () => { removeEventListener('dragover', stop); removeEventListener('dragenter', stop); removeEventListener('drop', drop); removeEventListener('dragleave', leave); };
+  }, []);
   const loaded = invoices.length > 0;
   return (
     <>
+      {dragging && <div className="drop" aria-hidden="true">Datei hier loslassen</div>}
       <header className="top">
         <div><h1>GOÄ → GOÄneu</h1><p>Umsatzvergleich auf Basis des Entwurfs vom 15.07.2026. Alle Daten bleiben in diesem Browser.</p></div>
-        <label className="file">Datei wählen<input type="file" multiple accept=".dat,.DAT,.txt" onChange={e => load(e.target.files)} /></label>
+        <div className="hbtns">{loaded && <button className="ghost" onClick={() => { if (!confirm(`Alle ${invoices.length} geladenen Rechnungen aus dieser Sitzung entfernen? Die Dateien selbst bleiben unverändert.`)) return; setInvoices([]); setFileInfo(''); setNotices([]); setErr(''); setOpen([]); setOpenInv([]); }}>Alle entfernen</button>}
+        <label className="file">{loaded ? 'Dateien hinzufügen' : 'Datei wählen'}<input type="file" multiple accept=".dat,.DAT,.txt" onChange={e => { load(e.target.files); e.target.value = ''; }} /></label></div>
       </header>
       <nav className="tabs" role="tablist">
         {TABS.map(t => <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}
       </nav>
       <main>
+        {loading && <p className="note" role="status">Datei wird gelesen …</p>}
         {err && <p className="err" role="alert">{err}</p>}
+        {notices.map((w, i) => <p key={i} className="warn" role="alert">{w}</p>)}
 
         {tab === 'Befund' && (loaded ? <>
           <section className="befund" aria-label="Befundkopf">
@@ -155,7 +211,7 @@ export function App() {
         </> : (
           <section className="leer">
             <h2>Noch keine Daten</h2>
-            <p>Wähle oben die PAD-Abrechnungsdatei aus Tomedo (zum Beispiel <code>….dat</code>). Du kannst mehrere Monate gleichzeitig laden.</p>
+            <p>Wähle oben die PAD-Abrechnungsdatei aus Tomedo (zum Beispiel <code>….dat</code>) oder ziehe sie in dieses Fenster. Du kannst mehrere Monate gleichzeitig laden.</p>
             <p>Die Datei wird nur in diesem Browser gelesen. Es gibt kein Backend und keinen Upload. Alternativ gibst du Rechnungen im Tab Eingabe von Hand ein.</p>
           </section>
         ))}
@@ -176,6 +232,48 @@ export function App() {
                 {!optRows.length && <tr><td colSpan={5} className="empty">Kein Vorschlag aktiv.</td></tr>}</tbody></table></div>
           </>}
           <p className="sum">Summe {view === 'opt' ? 'optimiert' : 'nicht optimiert'}: Alt {eur(alt)} · Neu {eur(view === 'opt' ? base + gain : base)} · <b className={(view === 'opt' ? base + gain : base) < alt ? 'neg' : 'pos'}>{sgn((view === 'opt' ? base + gain : base) - alt)}</b></p>
+        </> : <p className="empty">Lade zuerst eine Datei im Kopfbereich.</p>)}
+
+        {tab === 'Rechnungen' && (loaded ? <>
+          <p className="note">Jede geladene Rechnung mit ihrem Gewinn oder Verlust. Die Rechnungen sind nur über die Rechnungsnummer erkennbar, Namen und Diagnosen liest die App nicht ein. Über „Entfernen“ nimmst du eine Rechnung aus der Auswertung (die Datei bleibt unverändert).</p>
+          <div className="controls">
+            <label className="chk"><input type="checkbox" checked={onlyLoss} onChange={e => setOnlyLoss(e.target.checked)} />Nur Rechnungen mit Verlust</label>
+            <button onClick={() => setOpenInv(openInv.length ? [] : shownInv.map(r => r.id))}>{openInv.length ? 'Alle zuklappen' : 'Alle aufklappen'}</button>
+            <span className="count">{shownInv.length} von {invRows.length} Rechnungen</span>
+          </div>
+          <div className="tw"><table className="rt">
+            <thead><tr>{invHead('id', 'Rechnung')}{invHead('d1', 'Leistungstage')}{invHead('n', 'Pos.', 'n')}{invHead('a', 'Alt €', 'n')}{invHead('b', 'Neu €', 'n')}{invHead('dn', 'Δ nicht opt.', 'n')}{invHead('bo', 'Neu optimiert €', 'n')}{invHead('do', 'Δ optimiert', 'n')}<th className="bars">Abweichung</th><th></th></tr></thead>
+            <tbody>{shownInv.map(r => {
+              const d1 = r.b - r.a, d2 = r.b + r.opt - r.a, isOpen = openInv.includes(r.id);
+              return (
+                <Fragment key={r.id}>
+                  <tr>
+                    <td><button className="tog" aria-expanded={isOpen} onClick={() => setOpenInv(o => (isOpen ? o.filter(x => x !== r.id) : [...o, r.id]))}><Chevron open={isOpen} />{r.id}</button></td>
+                    <td>{r.d1 === r.d2 ? dDate(r.d1) : dDate(r.d1) + ' – ' + dDate(r.d2)}</td><td className="n">{r.n}</td>
+                    <td className="n">{eur(r.a)}</td><td className="n">{eur(r.b)}</td>
+                    <td className={'n ' + (d1 < 0 ? 'neg' : d1 > 0 ? 'pos' : '')}><Arrow d={d1} />{sgn(d1)}</td>
+                    <td className="n">{eur(r.b + r.opt)}</td>
+                    <td className={'n ' + (d2 < 0 ? 'neg' : d2 > 0 ? 'pos' : '')}><Arrow d={d2} />{sgn(d2)}</td>
+                    <td className="bars"><Bar v={d2} max={maxInv} /></td>
+                    <td><button className="mini" aria-label={'Rechnung ' + r.id + ' entfernen'} onClick={() => setInvoices(v => v.filter(x => x.id !== r.id))}>Entfernen</button></td>
+                  </tr>
+                  {isOpen && <tr className="detail"><td colSpan={10}>
+                    <table className="dt"><thead><tr><th>Tag</th><th>Alt</th><th>Neu</th><th className="n">Alt €</th><th className="n">Neu €</th><th className="n">Δ €</th><th>Sicherheit</th></tr></thead>
+                      <tbody>
+                        {[...r.items].sort((x, y) => x.date.localeCompare(y.date)).map((i, k) => (
+                          <tr key={k}><td>{dDate(i.date)}</td><td>{i.alt.map(x => x.nr).join(' + ')}<span className="sub">{i.text.replace(/\s+/g, ' ')}</span></td>
+                            <td>{i.neu.map(x => x.nr).join(' + ') || 'entfällt'}{i.h && <span className="sub">{i.h}</span>}</td>
+                            <td className="n">{eur(i.altCent)}</td><td className="n">{eur(i.neuCent)}</td>
+                            <td className={'n ' + (i.neuCent < i.altCent ? 'neg' : i.neuCent > i.altCent ? 'pos' : '')}>{sgn(i.neuCent - i.altCent)}</td><td><span className={'tag ' + i.s}>{i.s}</span></td></tr>
+                        ))}
+                        {r.sug.map((s, k) => <tr key={'o' + k} className="optrow"><td>{dDate(s.date)}</td><td>Optimierung</td><td>{s.neu}<span className="sub">{(optRules as OptRule[]).find(o => o.id === s.rule)?.name}</span></td><td /><td /><td className="n pos">{sgn(s.deltaCent)}</td><td><span className="tag">optimiert</span></td></tr>)}
+                      </tbody></table>
+                  </td></tr>}
+                </Fragment>
+              );
+            })}
+            {!shownInv.length && <tr><td colSpan={10} className="empty">Keine Rechnungen entsprechen dem Filter.</td></tr>}</tbody>
+          </table></div>
         </> : <p className="empty">Lade zuerst eine Datei im Kopfbereich.</p>)}
 
         {tab === 'Optimierung' && (loaded ? <>

@@ -6,7 +6,8 @@ Webapp, die GOÄ-Rechnungen aus einer PAD-/Tomedo-Abrechnungsdatei einliest, auf
 
 ## Funktionen
 
-- Einlesen von PAD-Dateien (mehrere Monate gleichzeitig), manuelle Rechnungseingabe
+- Einlesen von PAD-Dateien (auch nacheinander hinzufügen, Drag-and-drop), Prüfung auf unvollständige Dateien und doppelte Rechnungen, manuelle Rechnungseingabe
+- Tab „Rechnungen“: Gewinn oder Verlust je Rechnung mit allen Positionen, einzelne Rechnungen oder alle Daten entfernen
 - Vergleich alt gegen neu: Kennzahlen, Jahreshochrechnung, Aufstellung je alter Ziffer
 - Zusammenfallende Ziffern (z. B. 424 + 405 + 406 → 1303) als aufklappbare Gruppe mit kumulierter Differenz
 - Regelbasierte Optimierung mit einzeln schaltbaren Vorschlägen („belegt“ gegenüber „Potenzial“)
